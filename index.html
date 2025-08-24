@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="font-family: sans-serif;">
+    <div id="rowsContainer" style="border: 1px solid #ccc;">
+    </div>
+    <script>
+           alert("");
+    alert("");
+    alert("");
+    window.confirm("");
+
+        const rowsContainer = document.getElementById('rowsContainer');
+        let rowCount = 0;
+        function addNewRow() {
+            rowCount++;
+            const newRow = document.createElement('div');
+            newRow.textContent = '';
+            if (rowCount % 2 === 0) {
+                newRow.style.backgroundColor = 'black';
+            } else {
+                newRow.style.backgroundColor = 'red';
+            }
+            newRow.style.padding = '5px';
+            newRow.addEventListener('click', () => {
+            const randomChoice = Math.random() > 0.5;
+
+                if (randomChoice) {
+                    newRow.style.backgroundColor = '#4299e1'; // A modern, light blue
+                } else {
+                    newRow.style.backgroundColor = '#48bb78'; // A modern, light green
+                }
+            });
+            rowsContainer.appendChild(newRow);
+        }
+        setInterval(addNewRow, 50);
+    </script>
+</body>
+</html>
